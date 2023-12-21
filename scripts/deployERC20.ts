@@ -74,7 +74,7 @@ async function main() {
     circuitIds: [circuitIdSig],
     allowedIssuers: [],
     skipClaimRevocationCheck: false,
-    claimPathNotExists: claimPathDoesntExist
+    claimPathNotExists: claimPathDoesntExist,
   };
 
   const requestIdSig = await erc20instance.TRANSFER_REQUEST_ID_SIG_VALIDATOR();
@@ -119,14 +119,13 @@ async function main() {
       validator: validatorAddressSig,
       data: packValidatorParams(query)
     });
-
+    await txSig.wait();
+    console.log(txSig.hash);
+    
+    // mtp request set
     query.circuitIds = [circuitIdMTP];
     invokeRequestMetadata.body.scope[0].circuitId = circuitIdMTP;
     invokeRequestMetadata.body.scope[0].id = requestIdMtp;
-
-    console.log(txSig.hash);
-    await txSig.wait();
-    // mtp request set
     const txMtp = await erc20instance.setZKPRequest(requestIdMtp, {
       metadata: JSON.stringify(invokeRequestMetadata),
       validator: validatorAddressMTP,
