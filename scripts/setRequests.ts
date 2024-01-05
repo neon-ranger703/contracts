@@ -57,6 +57,8 @@ async function main() {
   // const claimPathDoesntExist = 0;
   // const requestIdModifier = 1;
 
+  // you can run https://go.dev/play/p/3id7HAhf-Wi to get schema hash and claimPathKey using YOUR schema
+
   // init these values for non-merklized credential use case
   const schemaUrl =
     'https://raw.githubusercontent.com/iden3/claim-schema-vocab/main/schemas/json-ld/kyc-nonmerklized.jsonld';
