@@ -1,5 +1,5 @@
 import { ethers } from 'hardhat';
-import { packValidatorParams } from '../test/utils/pack-utils';
+import { packV2ValidatorParams } from '../test/utils/pack-utils';
 import { calculateQueryHash } from '../test/utils/utils';
 const Operators = {
   NOOP: 0, // No operation, skip query verification in circuit
@@ -56,6 +56,8 @@ async function main() {
   // const slotIndex = 0;
   // const claimPathDoesntExist = 0;
   // const requestIdModifier = 1;
+
+  // you can run https://go.dev/play/p/3id7HAhf-Wi to get schema hash and claimPathKey using YOUR schema
 
   // init these values for non-merklized credential use case
   const schemaUrl =
@@ -295,7 +297,7 @@ async function main() {
       const tx = await erc20Verifier.setZKPRequest(query.requestId, {
         metadata: JSON.stringify(invokeRequestMetadata),
         validator: validatorAddressSig,
-        data: packValidatorParams(query)
+        data: packV2ValidatorParams(query)
       });
 
       console.log(tx.hash);
@@ -311,7 +313,7 @@ async function main() {
       const txMtp = await erc20Verifier.setZKPRequest(query.requestId, {
         metadata: JSON.stringify(invokeRequestMetadata),
         validator: validatorAddressMTP,
-        data: packValidatorParams(query)
+        data: packV2ValidatorParams(query)
       });
       console.log(txMtp.hash);
       await txMtp.wait();
