@@ -5,7 +5,7 @@ import { StateDeployHelper } from '../test/helpers/StateDeployHelper';
 const pathOutputJson = path.join(__dirname, './deploy_validator_output.json');
 
 async function main() {
-  const validatorContractAddress = '0x0682fbaA2E4C478aD5d24d992069dba409766121'; // mumbai
+  const validatorContractAddress = '0x03Ee09635E9946165dd9538e9414f0ACE57e42e1'; // mumbai
   const validatorContractName = 'CredentialAtomicQueryMTPV2Validator';
 
   const stateDeployHelper = await StateDeployHelper.initialize();
